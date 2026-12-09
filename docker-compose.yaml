@@ -4,10 +4,10 @@ services:
     build: ./Mongodb
     image: vasavij/mongodb:v1  #docker build -t vasavij.mongodb:v1 .
     container_name: mongodb   #docker run -d --network roboshop --name mongodb vasavij/mongodb:v1
-  catalouge:
-    build: ./catalouge
-    image: vasavij/catalouge:v1
-    container_name: catalouge
+  catalogue:
+    build: ./catalogue
+    image: vasavij/catalogue:v1
+    container_name: catalogue
     depends_on:
     - mongodb
   frontend:
@@ -17,7 +17,7 @@ services:
     ports:
     - "80:80"
     depends_on:
-    - catalouge
+    - catalogue
     - user
   user:
     build: ./user
@@ -33,6 +33,17 @@ services:
   redis:
     image: redis:7
     container_name: redis
+  cart:
+    build: ./cart
+    images: vasavij/cart:v1
+    container_name: cart
+    environment:
+      REDIS_HOST: redis
+      CATALOGUE_HOST: catalogue
+      CATALOGUE_PORT: 8080
+    depends_on:
+    - redis
+    - catalogue
 networks:
   default:
     name: roboshop
