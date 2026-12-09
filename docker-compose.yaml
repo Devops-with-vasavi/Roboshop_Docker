@@ -1,8 +1,7 @@
 name: roboshop
-
 services:
   mongodb:
-    build: ./mongodb
+    build: ./Mongodb
     image: vasavij/mongodb:v1  #docker build -t vasavij.mongodb:v1 .
     container_name: mongodb   #docker run -d --network roboshop --name mongodb vasavij/mongodb:v1
   catalouge:
@@ -19,10 +18,9 @@ services:
     - "80:80"
     depends_on:
     - catalouge
-
-    
 networks:
-  default: # this means all the services in this file use this network
+  default:
     name: roboshop
     driver: bridge
-    external: false # if true it should be created manually, if false docker creates this network
+    external: false #if true it shoul be created manually,if false docker creates this network
+
