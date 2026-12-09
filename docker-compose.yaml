@@ -54,7 +54,7 @@ services:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
   shipping:
      build: ./shipping
-     images: vasavij/shipping:v1
+     image: vasavij/shipping:v1
      container_name: shipping
      environment:
       CART_ENDPOINT: "cart:8080"
