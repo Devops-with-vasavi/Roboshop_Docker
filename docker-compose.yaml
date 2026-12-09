@@ -45,6 +45,12 @@ services:
     depends_on:
     - redis
     - catalogue
+  mysql:
+    build: ./mysql
+    image: vasavij/mysql:v1
+    conatiner_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "RoboShop@1"
 networks:
   default:
     name: roboshop
