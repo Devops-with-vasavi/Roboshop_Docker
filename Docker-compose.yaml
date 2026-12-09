@@ -1,0 +1,26 @@
+name: roboshop
+services:
+  Mongodb:
+    build: ./mongodb
+    image: vasavij/mongodb:v1  #docker build -t vasavij.mongodb:v1 .
+    container_name: mongodb   #docker run -d --network roboshop --name mongodb vasavij/mongodb:v1
+  catalouge:
+    build: ./catalouge
+    image: vasavij/catalouge:v1
+    container_name: catalouge
+    depends_on:
+    - mongodb
+  frontend:
+    build: ./frontend
+    image: vasavij/frontend:v1
+    container_name: frontend
+    ports:
+    - "80:80"
+    depends_on:
+    - catalouge
+networks:
+  default:
+    name: roboshop
+    driver: bridge
+    externnal: false #if true it shoul be created manually,if false docker creates this network
+  
