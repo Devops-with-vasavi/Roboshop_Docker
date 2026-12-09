@@ -1,6 +1,6 @@
 name: roboshop
 services:
-  Mongodb:
+  mongodb:
     build: ./mongodb
     image: vasavij/mongodb:v1  #docker build -t vasavij.mongodb:v1 .
     container_name: mongodb   #docker run -d --network roboshop --name mongodb vasavij/mongodb:v1
