@@ -35,7 +35,7 @@ services:
     container_name: redis
   cart:
     build: ./cart
-    images: vasavij/cart:v1
+    image: vasavij/cart:v1
     container_name: cart
     environment:
       REDIS_HOST: redis
