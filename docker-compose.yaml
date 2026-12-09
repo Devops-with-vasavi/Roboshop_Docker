@@ -18,6 +18,7 @@ services:
     - "80:80"
     depends_on:
     - catalouge
+    - user
   user:
     build: ./user
     image: vasavij/user:v1
