@@ -24,14 +24,14 @@ services:
     container_name: user
     environment:
       MONGO: true
-      REDIS_URL:'redis://redis:6379'
+      REDIS_URL: 'redis://redis:6379'
       MONGO_URL: "mongodb://mongodb:27017/users"
     depends_on:
     - mongodb
     - redis
   redis:
     image: redis:7
-    conatiner_name: redis
+    container_name: redis
 networks:
   default:
     name: roboshop
