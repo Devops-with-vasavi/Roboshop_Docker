@@ -102,8 +102,8 @@ networks:
     driver: bridge
     external: false #if true it shoul be created manually,if false docker creates this network
 volumes:
-  mongodb
-  redis
-  mysql
-  rabbitmq
+  mongodb:
+  redis:
+  mysql:
+  rabbitmq:
 
