@@ -15,7 +15,7 @@ services:
     - mongodb
   frontend:
     build: ./frontend
-    image: jvasavi/frontend:v1
+    image: jvasavi/frontend:v2
     container_name: frontend
     ports:
     - "80:80"
