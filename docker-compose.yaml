@@ -40,7 +40,7 @@ services:
     image: redis:7
     container_name: redis
     volumes:
-    - redis: /data
+    - redis:/data
   cart:
     build: ./cart
     image: jvasavi/cart:v1
