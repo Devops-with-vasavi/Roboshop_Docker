@@ -2,17 +2,20 @@ name: roboshop
 services:
   mongodb:
     build: ./Mongodb
-    image: vasavij/mongodb:v1  #docker build -t vasavij.mongodb:v1 .
-    container_name: mongodb   #docker run -d --network roboshop --name mongodb vasavij/mongodb:v1
+    image: jvasavi/mongodb:v1  #docker build -t jvasavi.mongodb:v1 .
+    container_name: mongodb   #docker run -d --network roboshop --name mongodb jvasavi/mongodb:v1
+    volumes:
+    - mongodb:/data/db
+
   catalogue:
     build: ./catalogue
-    image: vasavij/catalogue:v1
+    image: jvasavi/catalogue:v1
     container_name: catalogue
     depends_on:
     - mongodb
   frontend:
     build: ./frontend
-    image: vasavij/frontend:v1
+    image: jvasavi/frontend:v1
     container_name: frontend
     ports:
     - "80:80"
@@ -24,7 +27,7 @@ services:
     - payment
   user:
     build: ./user
-    image: vasavij/user:v1
+    image: jvasavi/user:v1
     container_name: user
     environment:
       MONGO: true
@@ -36,9 +39,11 @@ services:
   redis:
     image: redis:7
     container_name: redis
+    volumes:
+    - redis: /data
   cart:
     build: ./cart
-    image: vasavij/cart:v1
+    image: jvasavi/cart:v1
     container_name: cart
     environment:
       REDIS_HOST: redis
@@ -47,16 +52,19 @@ services:
     depends_on:
     - redis
     - catalogue
+  
   mysql:
     build: ./mysql
-    image: vasavij/mysql:v1
+    image: jvasavi/mysql:v1
     container_name: mysql
     command: --mysql-native-password=ON --innodb-lock_wait_timeout=120
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
+    volumes:
+    - mysql:/var/lib/mysql
   shipping:
      build: ./shipping
-     image: vasavij/shipping:v1
+     image: jvasavi/shipping:v1
      container_name: shipping
      environment:
       CART_ENDPOINT: "cart:8080"
@@ -70,9 +78,11 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
+    volumes:
+    - rabbitmq:/var/lib/rabbitmq
   payment:
     build: ./payment
-    image: joindevops/payment:v1
+    image: jvasavi/payment:v1
     container_name: payment
     environment:
       CART_HOST: "cart"
@@ -91,4 +101,9 @@ networks:
     name: roboshop
     driver: bridge
     external: false #if true it shoul be created manually,if false docker creates this network
+volumes:
+  mongodb
+  redis
+  mysql
+  rabbitmq
 
