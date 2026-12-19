@@ -7,11 +7,11 @@ RUN npm install
 
 FROM node:20.20.2-alpine3.23
 WORKDIR /app
-COPY --from=builder /app /app
 ENV MONGO_URL="mongodb://mongodb:27017/catalogue" \
     MONGO="true"
 RUN addgroup -S roboshop && adduser -S -G roboshop roboshop
 RUN chown -R roboshop:roboshop /app
+COPY --from=builder /app /app
 USER roboshop
 CMD ["node", "server.js"]   
 
