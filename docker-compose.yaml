@@ -2,20 +2,25 @@ name: roboshop
 services:
   mongodb:
     build: ./Mongodb
-    image: jvasavi/mongodb:v1  #docker build -t jvasavi.mongodb:v1 .
-    container_name: mongodb   #docker run -d --network roboshop --name mongodb jvasavi/mongodb:v1
+    image: jvasavi/mongodb:4.0.0
+    #docker build -t jvasavi.mongodb:4.0.0
+   .
+    container_name: mongodb   #docker run -d --network roboshop --name mongodb jvasavi/mongodb:4.0.0
+  
     volumes:
     - mongodb:/data/db
 
   catalogue:
     build: ./catalogue
-    image: jvasavi/catalogue:v1
+    image: jvasavi/catalogue:4.0.0
+  
     container_name: catalogue
     depends_on:
     - mongodb
   frontend:
     build: ./frontend
-    image: jvasavi/frontend:v1
+    image: jvasavi/frontend:4.0.0
+  
     container_name: frontend
     ports:
     - "80:80"
@@ -27,7 +32,8 @@ services:
     - payment
   user:
     build: ./user
-    image: jvasavi/user:v1
+    image: jvasavi/user:4.0.0
+  
     container_name: user
     environment:
       MONGO: true
@@ -43,7 +49,8 @@ services:
     - redis:/data
   cart:
     build: ./cart
-    image: jvasavi/cart:v1
+    image: jvasavi/cart:4.0.0
+  
     container_name: cart
     environment:
       REDIS_HOST: redis
@@ -55,7 +62,7 @@ services:
   
   mysql:
     build: ./mysql
-    image: jvasavi/mysql:v1
+    image: jvasavi/mysql:4.0.0
     container_name: mysql
     command: --mysql-native-password=ON --innodb-lock_wait_timeout=120
     environment:
@@ -64,7 +71,8 @@ services:
     - mysql:/var/lib/mysql
   shipping:
      build: ./shipping
-     image: jvasavi/shipping:v1
+     image: jvasavi/shipping:4.0.0
+    
      container_name: shipping
      environment:
       CART_ENDPOINT: "cart:8080"
@@ -82,7 +90,8 @@ services:
     - rabbitmq:/var/lib/rabbitmq
   payment:
     build: ./payment
-    image: jvasavi/payment:v1
+    image: jvasavi/payment:4.0.0
+  
     container_name: payment
     environment:
       CART_HOST: "cart"
