@@ -1,4 +1,4 @@
-FROM maven:3.9.16 As a builder
+FROM maven:3.9.16 As builder
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
